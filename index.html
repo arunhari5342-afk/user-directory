@@ -10,21 +10,45 @@
 <body>
     <main class="container">
 
-        <header class="Page-header">
-            <h1>User Directory</h1>
-            <p>Find and explore user information</p>
-        </header>
+        <div id="directory-layout" class="directory-layout">
 
-        <section class="search-section">
-            <label for="search-input">Search users</label>
-            <input type="text" id="search-input" placeholder="Search by name...">
-        </section>
+        
+         <section class="desktop-preview">
 
-        <section class="users-section">
-            <div id="user-list" class="user-grid">
-                <p class="message">Loading users...</p>
+            <div class="desktop-top">
+                <header class="page-header">
+                    <h1>User Directory</h1>
+                </header>
+
+                <section class="search-section">
+                    <label for="search-input">Search users</label>
+                    <input type="text" id="search-input"
+                        placeholder="Search by name...">
+                </section>
             </div>
+
+            <section class="users-section">
+                <div id="user-list" class="user-grid">
+                    <p>Loading users...</p>
+                </div>
+            </section>
+
         </section>
+
+        
+        <aside class="mobile-preview">
+
+            <h2>User Directory</h2>
+
+            <label for="mobile-search-input">Search users</label>
+            <input type="text" id="mobile-search-input"
+                placeholder="Search by name...">
+
+            <div id="mobile-user-list" class="mobile-user-list"></div>
+
+        </aside>
+
+    </div>
 
         <section id="user-details" class="user-details" hidden>
             <button id="back-button">Back to Users</button>

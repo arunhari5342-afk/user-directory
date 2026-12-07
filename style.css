@@ -1,150 +1,276 @@
-
 * {
     box-sizing: border-box;
-    padding: 0;
-    margin: 0;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background-color: AliceBlue;
-    color: darkslategray;
+    margin: 0;
+    font-family: Verdana, sans-serif;
+    background-color: whitesmoke;
+    color: darkslategrey;
 }
 
 .container {
-    max-width: 100%;
+    width: 100%;
+    max-width: 1300px;
     margin: 0 auto;
     padding: 20px;
 }
 
-.page-header {
-    text-align: center;
-    margin-bottom: 20px;
+.directory-layout {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 2.3fr) minmax(280px, 0.9fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.desktop-preview {
+    width: 100%;
+    min-width: 0;
+}
+
+.desktop-top {
+    display: grid;
+    grid-template-columns: 1fr 250px;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 18px;
 }
 
 .page-header h1 {
-    font-size: 28px;
+    margin: 0;
+    font-size: 30px;
+    font-weight: bold;
     color: midnightblue;
-    margin-bottom: 8px;
 }
 
 .page-header p {
-    font-size: 14px;
-    color: dimgray;
+    display: none;
 }
 
-.search-section {
-    margin-bottom: 25px;
+.search-section label,
+.mobile-preview label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+#search-input,
+#mobile-search-input {
     width: 100%;
-    max-width: 400px;
-}
-
-.search-section label {
-    display: block;
-    font-size: 16px;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-.search-section input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid lightsteelblue;
+    padding: 12px;
+    border: 1px solid darkseagreen;
     border-radius: 6px;
-    font-size: 16px;
+    font-size: 15px;
     outline: none;
 }
 
-.search-section input:focus {
-    border-color: dodgerblue;
+#search-input:focus,
+#mobile-search-input:focus {
+    border-color: seagreen;
 }
 
 .user-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
 }
 
 .user-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
     padding: 16px;
-    border: 1px solid lightsteelblue;
     background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px lightgray;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.user-card:hover {
+    transform: translateY(-4px);
+    border-color: seagreen;
+    box-shadow: 0 5px 12px lightgray;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: honeydew;
+    color: seagreen;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.user-card:hover .avatar {
+    background-color: palegreen;
+}
+
+.card-header h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: bold;
+    color: midnightblue;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.user-info p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.user-info span {
+    display: block;
+    color: dimgrey;
+    font-size: 13px;
+}
+
+.user-info strong {
+    display: block;
+    color: black;
+    font-size: 14px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.mobile-preview {
+    width: 100%;
+    height: 650px;
+    overflow-y: auto;
+    padding: 15px;
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 9px;
+    box-shadow: 0 2px 5px lightgray;
+}
+
+.mobile-preview h2 {
+    margin: 0 0 14px;
+    font-size: 22px;
+    font-weight: bold;
+    color: midnightblue;
+}
+
+#mobile-search-input {
+    margin-bottom: 14px;
+}
+
+.mobile-user-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.mobile-preview .user-card {
+    padding: 12px;
+}
+
+.mobile-preview .card-header h2 {
+    font-size: 15px;
+}
+
+.mobile-preview .avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+}
+
+#user-details {
+    width: 100%;
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 25px;
+    background-color: white;
+    border: 1px solid lightgray;
     border-radius: 8px;
     box-shadow: 0 2px 5px lightgray;
 }
 
-.avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    color: indigo;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    font-size: 13px;
-    min-width: 38px;
-    background-color: thistle;
+#user-details[hidden] {
+    display: none;
 }
 
-.user-details {
-    min-width: 0;
-}
-
-.user-details h2 {
-    font-size: 15px;
+#user-details h2 {
+    font-size: 24px;
     color: midnightblue;
-    margin-bottom: 12px;
 }
 
-.user-details p {
-    font-size: 12px;
-    color: dimgray;
-    margin-bottom: 7px;
-    overflow-wrap: anywhere;
+#user-details p {
+    font-size: 15px;
+    line-height: 1.5;
 }
 
-.message {
-    font-size: 12px;
-    padding: 25px;
-    grid-column: 1 / -1;
-    text-align: center;
+#user-details h3 {
+    font-size: 18px;
 }
 
-.users-section {
-    width: 100%;
+#back-button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: seagreen;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-@media (min-width: 600px) {
+#back-button:hover {
+    background-color: darkgreen;
+}
+
+
+@media (max-width: 900px) {
+    .directory-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .mobile-preview {
+        display: none;
+    }
+
+    .desktop-top {
+        grid-template-columns: 1fr;
+    }
+
     .user-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media (min-width: 900px) {
+
+@media (max-width: 550px) {
     .container {
-        display: grid;
-        grid-template-columns: 1fr 350px;
-        column-gap: 25px;
+        padding: 15px;
     }
 
-    .page-header {
-        margin-bottom: 25px;
-    }
-
-    .search-section {
-        margin-bottom: 25px;
-        align-self: center;
-    }
-
-    .users-section {
-        grid-column: 1 / -1;
+    .page-header h1 {
+        font-size: 25px;
     }
 
     .user-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: 1fr;
+    }
+
+    .card-header h2 {
+        font-size: 16px;
     }
 }

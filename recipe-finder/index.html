@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <header class="page-header">
+            <h1>Recipe Finder</h1>
+            <p>Find your favourite recipes and learn how to cook them.</p>
+        </header>
+
+        <section class="search-section">
+
+            <div class="search-control">
+                <label for="search-input">Search Recipes</label>
+                <input type="text" id="search-input"
+                    placeholder="Search by recipe name...">
+            </div>
+
+            <div class="search-control">
+                <label for="cuisine-filter">Choose Cuisine</label>
+                <select id="cuisine-filter">
+                    <option value="all">All Cuisines</option>
+                </select>
+            </div>
+
+            <button id="favorites-button" type="button">
+                Show Favourites
+            </button>
+
+        </section>
+
+        <section class="recipes-section">
+
+            <h2 id="recipes-heading">Explore Recipes</h2>
+
+            <div id="recipe-list" class="recipe-grid">
+                <p>Loading recipes...</p>
+            </div>
+
+        </section>
+
+        <section id="recipe-details" hidden>
+
+            <button id="back-button" type="button">
+                Back to Recipes
+            </button>
+
+            <h2 id="detail-name"></h2>
+
+            <img id="detail-image" src="" alt="">
+
+            <p id="detail-cuisine"></p>
+            <p id="detail-prep-time"></p>
+            <p id="detail-time"></p>
+            <p id="detail-difficulty"></p>
+            <p id="detail-servings"></p>
+            <p id="detail-calories"></p>
+            <p id="detail-rating"></p>
+
+            <button id="detail-favorite-button" type="button">
+                Add Favourite
+            </button>
+
+            <h3>Ingredients</h3>
+            <ul id="detail-ingredients"></ul>
+
+            <h3>Instructions</h3>
+            <ol id="detail-instructions"></ol>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
