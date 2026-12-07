@@ -1,755 +1,150 @@
-<<<<<<< HEAD
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-/* Applies these styles to every HTML element */
-* {
-    margin: 0;              /* Removes default outside spacing */
-    padding: 0;             /* Removes default inside spacing */
-    box-sizing: border-box; /* Includes padding and border in width/height */
-}
-
-body {
-    font-family: 'Inter', Arial, sans-serif; /* Sets the text font */
-    background: #ffffff;    /* White page background */
-    color: #080808;          /* Default text color */
-}
-
-/* Main container: divides the page into left and right panels */
-.login-page {
-    width: 100%;             /* Takes the full available width */
-    min-height: 100vh;       /* Minimum height is the full screen height */
-    display: grid;           /* Uses CSS Grid for layout */
-    grid-template-columns: 1fr 1fr; /* Creates two equal-width columns */
-    overflow: hidden;        /* Hides content that extends outside the container */
-}
-
-/* ==================== LEFT PANEL ==================== */
-
-.login-panel {
-    position: relative;      /* Allows child elements to be positioned relative to this panel */
-    min-width: 0;            /* Allows this grid item to shrink without forcing horizontal overflow */
-    min-height: 100vh;       /* Ensures the left panel is at least as tall as the screen */
-    background: #fff;        /* White background */
-    display: flex;           /* Uses Flexbox to arrange child elements */
-    flex-direction: column;  /* Arranges children vertically */
-}
-
-/* Logo and brand name */
-.brand {
-    position: absolute;      /* Positions the brand independently of normal document flow */
-    top: 9.5%;                /* Places it 9.5% from the top of the panel */
-    left: 50%;                /* Moves its left edge to the horizontal center */
-    transform: translateX(-50%); /* Centers the brand horizontally */
-    width: min(78%, 480px);  /* Uses 78% width, but never exceeds 480px */
-    display: flex;           /* Places icon and text side by side */
-    align-items: center;     /* Vertically centers icon and text */
-    gap: 7px;                /* Adds space between icon and text */
-    font-size: 16px;         /* Text size */
-    font-weight: 700;        /* Bold text */
-    letter-spacing: -0.6px;  /* Reduces spacing between letters */
-}
-
-.brand-icon {
-    width: 24px;             /* Icon width */
-    height: 23px;            /* Icon height */
-}
-
-/* Login heading, description, and form container */
-.login-content {
-    width: min(70%, 450px);  /* Uses 70% width, with a maximum of 450px */
-    margin: auto;            /* Centers the content horizontally and vertically using Flexbox */
-    padding-top: 50px;       /* Adds space above the content */
-}
-
-.eyebrow {
-    font-size: 13px;         /* Small introductory text size */
-    font-weight: 500;        /* Medium font weight */
-    margin-bottom: 12px;     /* Space below the text */
-}
-
-.login-content h1 {
-    font-size: clamp(25px, 2.05vw, 32px); /* Responsive font size between 25px and 32px */
-    font-weight: 700;        /* Bold heading */
-    line-height: 1.25;       /* Space between heading lines */
-    letter-spacing: -1.15px; /* Reduces letter spacing */
-    white-space: nowrap;     /* Prevents heading text from wrapping onto another line */
-}
-
-.description {
-    margin-top: 12px;        /* Space above the description */
-    margin-bottom: 28px;     /* Space below the description */
-    font-size: 14px;         /* Description text size */
-    line-height: 1.5;        /* Improves readability */
-    color: #151515;           /* Description text color */
-}
-
-/* Form layout */
-.login-form {
-    display: flex;           /* Uses Flexbox */
-    flex-direction: column;  /* Stacks form fields vertically */
-    width: 100%;             /* Takes the full width of its parent */
-}
-
-.form-group {
-    display: flex;           /* Uses Flexbox for label and input */
-    flex-direction: column;  /* Places label above input */
-    margin-bottom: 16px;     /* Space between form fields */
-}
-
-.form-group label {
-    font-size: 11px;         /* Label text size */
-    font-weight: 600;        /* Semi-bold label */
-    margin-bottom: 7px;      /* Space between label and input */
-}
-
-.form-group input {
-    width: 100%;             /* Input fills the available parent width */
-    height: 41px;            /* Fixed input height */
-    border: 1px solid #e4e6e9; /* Light gray border */
-    border-radius: 10px;     /* Rounded corners */
-    background: #fff;        /* White input background */
-    padding: 0 15px;         /* Horizontal space inside the input */
-    font-family: inherit;    /* Uses the font inherited from the parent */
-    font-size: 11px;         /* Input text size */
-    color: #222;              /* Input text color */
-    outline: none;            /* Removes the default focus outline */
-}
-
-.form-group input::placeholder {
-    color: #a6a6a6;           /* Placeholder text color */
-}
-
-/* Main sign-in button */
-.submit-button {
-    width: 100%;             /* Full available width */
-    height: 41px;            /* Button height */
-    margin-top: 0;            /* No extra space above */
-    border: 1px solid #2448f5; /* Blue border */
-    border-radius: 24px;     /* Pill-shaped corners */
-    background: #2949ed;     /* Blue background */
-    color: #fff;              /* White text */
-    font-family: inherit;    /* Inherits the page font */
-    font-size: 13px;         /* Button text size */
-    font-weight: 600;        /* Semi-bold text */
-    cursor: default;         /* Keeps the default cursor because this is UI-only */
-    display: flex;           /* Uses Flexbox */
-    justify-content: center; /* Centers button content horizontally */
-    align-items: center;     /* Centers button content vertically */
-    gap: 5px;                /* Space between text and arrow */
-}
-
-.arrow {
-    font-size: 20px;         /* Arrow size */
-    line-height: 1;          /* Controls line height */
-    font-weight: 400;        /* Normal font weight */
-}
-
-/* Google sign-in button */
-.google-button {
-    width: 100%;             /* Full available width */
-    height: 41px;            /* Button height */
-    margin-top: 15px;        /* Space above the button */
-    border: 1px solid #111;  /* Dark border */
-    border-radius: 24px;     /* Rounded pill shape */
-    background: #fff;        /* White background */
-    color: #111;              /* Dark text */
-    font-family: inherit;    /* Inherits the page font */
-    font-size: 13px;         /* Text size */
-    font-weight: 700;        /* Bold text */
-    display: flex;           /* Uses Flexbox */
-    justify-content: center; /* Centers content horizontally */
-    align-items: center;     /* Centers content vertically */
-    gap: 8px;                 /* Space between Google icon and text */
-    cursor: default;         /* UI-only; no click functionality */
-}
-
-.google-icon {
-    font-family: Arial, sans-serif; /* Uses Arial for the icon */
-    font-size: 19px;         /* Icon size */
-    font-weight: 800;        /* Heavy text weight */
-    background: conic-gradient(
-        from -45deg,
-        #4285f4 0deg 90deg,
-        #34a853 90deg 180deg,
-        #fbbc05 180deg 255deg,
-        #ea4335 255deg 315deg,
-        #4285f4 315deg
-    );                       /* Creates Google's multicolor gradient */
-    color: transparent;      /* Hides the original text color */
-    background-clip: text;   /* Applies the gradient to the text itself */
-}
-
-/* ==================== RIGHT PANEL ==================== */
-
-.art-panel {
-    min-width: 0;            /* Allows this grid item to shrink without forcing overflow */
-    min-height: 100vh;       /* Makes the panel at least as tall as the screen */
-    position: relative;      /* Establishes a positioning context for artwork */
-    overflow: hidden;        /* Hides artwork extending beyond the panel */
-    background:
-        radial-gradient(
-            ellipse at 35% 70%,
-            #e6efff 0%,
-            transparent 60%
-        ),                   /* Adds a soft blue glow */
-        linear-gradient(
-            145deg,
-            #dceaff 0%,
-            #edf4ff 45%,
-            #dce7f7 100%
-        );                   /* Adds a diagonal light-blue background */
-}
-
-/* ==================== DASHBOARD CARDS ==================== */
-
-.dashboard {
-    position: absolute;      /* Positions the dashboard inside the right panel */
-    top: 2.5%;                /* Space from the top */
-    left: 6%;                 /* Space from the left */
-    right: 6%;                /* Space from the right */
-    display: grid;           /* Uses CSS Grid */
-    grid-template-columns: 1fr 1.04fr; /* Two columns with slightly different widths */
-    gap: 10px;                /* Space between dashboard columns */
-    align-items: start;      /* Aligns columns at the top */
-    z-index: 5;               /* Places dashboard above lower artwork */
-}
-
-.revenue-card {
-    min-width: 0;            /* Allows the card to shrink within its grid column */
-    padding: 18px 20px 19px; /* Inner spacing: top, horizontal, bottom */
-    border: 1px solid rgba(255, 255, 255, 0.95); /* Nearly white border */
-    border-radius: 10px;     /* Rounded corners */
-    background: rgba(255, 255, 255, 0.18); /* Transparent white background */
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); /* Subtle inner highlight */
-}
-
-.card-heading {
-    font-size: 15px;         /* Card heading size */
-    margin-bottom: 5px;      /* Space below heading */
-}
-
-.revenue-row {
-    display: flex;           /* Places revenue and growth side by side */
-    align-items: center;     /* Vertically aligns them */
-    flex-wrap: wrap;         /* Allows items to wrap if space is limited */
-    gap: 8px;                 /* Space between items */
-}
-
-.revenue-row strong {
-    font-size: clamp(18px, 1.7vw, 23px); /* Responsive revenue text size */
-    letter-spacing: -0.7px;  /* Slightly tighter letters */
-}
-
-.growth {
-    color: #008c9d;           /* Teal growth text */
-    font-size: 11px;         /* Text size */
-    font-weight: 600;        /* Semi-bold */
-}
-
-/* Pie chart and its legend */
-.chart-layout {
-    margin-top: 18px;        /* Space above chart area */
-    display: flex;           /* Places pie chart and legend side by side */
-    align-items: center;     /* Vertically aligns chart and legend */
-    justify-content: space-between; /* Distributes available space */
-    gap: 10px;                /* Space between chart and legend */
-}
-
-.pie-chart {
-    width: clamp(90px, 9vw, 132px); /* Responsive width between 90px and 132px */
-    aspect-ratio: 1;          /* Keeps width and height equal, creating a circle */
-    flex-shrink: 0;           /* Prevents the chart from shrinking */
-    border-radius: 50%;      /* Makes the element circular */
-    background: conic-gradient(
-        #050505 0deg 45deg,
-        #283f9f 45deg 90deg,
-        #9ab8f9 90deg 135deg,
-        #4c66f0 135deg 315deg,
-        #050505 315deg 360deg
-    );                       /* Creates colored pie slices */
-    transform: rotate(0deg); /* Sets the chart's rotation */
-}
-
-.chart-legend {
-    display: flex;           /* Uses Flexbox */
-    flex-direction: column;  /* Stacks legend entries vertically */
-    gap: 9px;                 /* Space between entries */
-    font-size: 11px;         /* Legend text size */
-    white-space: nowrap;     /* Prevents legend labels from wrapping */
-}
-
-.chart-legend > div {
-    display: flex;           /* Places each dot and label side by side */
-    align-items: center;     /* Vertically aligns dot and label */
-    gap: 7px;                 /* Space between dot and label */
-}
-
-.dot {
-    display: inline-block;   /* Allows width and height to apply */
-    width: 10px;             /* Dot width */
-    height: 10px;            /* Dot height */
-    border-radius: 50%;      /* Makes the dot circular */
-}
-
-/* Individual legend colors */
-.may {
-    background: #9ab8f9;
-}
-
-.june {
-    background: #4c66f0;
-}
-
-.july {
-    background: #283f9f;
-}
-
-.august {
-    background: #111;
-}
-
-/* ==================== NOTIFICATIONS ==================== */
-
-.notifications {
-    display: flex;           /* Uses Flexbox */
-    flex-direction: column;  /* Stacks notifications vertically */
-    gap: 8px;                 /* Space between notifications */
-}
-
-.notification {
-    min-width: 0;            /* Allows the notification to shrink inside its parent */
-    min-height: 51px;        /* Minimum height is 51px; it can grow if content needs more space */
-    display: flex;           /* Places avatar and text side by side */
-    align-items: center;     /* Vertically centers notification content */
-    gap: 8px;                 /* Space between avatar and text */
-    padding: 8px;             /* Inner spacing */
-    border: 1px solid rgba(255, 255, 255, 0.96); /* Light border */
-    border-radius: 10px;     /* Rounded corners */
-    background: rgba(255, 255, 255, 0.22); /* Transparent white background */
-}
-
-.avatar {
-    flex-shrink: 0;           /* Prevents the avatar from becoming smaller */
-    width: 29px;             /* Avatar width */
-    height: 29px;            /* Avatar height */
-    display: grid;           /* Uses Grid for centering initials */
-    place-items: center;     /* Centers initials horizontally and vertically */
-    border-radius: 50%;      /* Circular avatar */
-    font-size: 12px;         /* Initials size */
-    font-weight: 700;        /* Bold initials */
-    color: #26304b;           /* Initials color */
-    border: 1px solid #ffffff; /* White border */
-}
-
-.avatar-one {
-    background: linear-gradient(135deg, #e6c2a7, #a77b67); /* Warm gradient */
-}
-
-.avatar-two {
-    background: linear-gradient(135deg, #c7ddf7, #7d91b6); /* Blue gradient */
-}
-
-.notification-text {
-    min-width: 0;            /* Allows text to shrink and be truncated if necessary */
-}
-
-.notification-text strong {
-    display: block;          /* Places the name on its own line */
-    font-size: 10px;         /* Name text size */
-    font-weight: 600;        /* Semi-bold */
-    margin-bottom: 4px;      /* Space below name */
-}
-
-.notification-text p {
-    font-size: 8px;          /* Message text size */
-    color: #3d4658;           /* Message text color */
-    white-space: nowrap;     /* Keeps message on one line */
-    overflow: hidden;        /* Hides text that exceeds the available width */
-    text-overflow: ellipsis; /* Shows ... when text is cut off */
-}
-
-.message-icon {
-    font-size: 10px;         /* Icon text size */
-    color: #fff;              /* White icon */
-    background: #161b28;     /* Dark background */
-    padding: 1px 3px;        /* Inner spacing */
-    margin-right: 3px;       /* Space after icon */
-}
-
-.check-icon {
-    display: inline-grid;    /* Allows grid alignment inside inline content */
-    place-items: center;     /* Centers the checkmark */
-    width: 11px;             /* Icon width */
-    height: 11px;            /* Icon height */
-    border-radius: 50%;      /* Circular background */
-    background: #1877ee;     /* Blue background */
-    color: white;            /* White checkmark */
-    font-weight: 700;        /* Bold checkmark */
-    margin-right: 3px;       /* Space after icon */
-}
-
-/* ==================== ABSTRACT GEOMETRIC ARTWORK ==================== */
-
-.geometry {
-    position: absolute;      /* Positions artwork within the right panel */
-    left: 0;                  /* Extends to the left edge */
-    right: 0;                 /* Extends to the right edge */
-    top: 43%;                 /* Starts 43% down the panel */
-    bottom: 0;                /* Extends to the bottom edge */
-    overflow: hidden;        /* Hides shapes outside this area */
-    perspective: 800px;      /* Adds perspective for 3D-style transforms */
-}
-
-.shape {
-    position: absolute;      /* Allows each shape to be positioned independently */
-    transform-style: preserve-3d; /* Preserves 3D positioning for children */
-}
-
-/* Blue block entering from the left */
-.shape-blue {
-    left: -14%;               /* Moves part of the shape outside the left edge */
-    top: 34%;                 /* Position from the top of the artwork */
-    width: 100%;              /* Shape width */
-    height: 60%;              /* Shape height */
-    transform: skewY(-22deg) rotate(0deg); /* Slants the shape */
-    background: linear-gradient(
-        165deg,
-        #536dff 0%,
-        #8196ff 25%,
-        #253cc1 55%,
-        #111d70 100%
-    );                       /* Blue gradient */
-    border-top: 1px solid #ffffff; /* Thin white top edge */
-    box-shadow: 0 -3px 20px #5574ff35; /* Soft blue glow */
-}
-
-/* Translucent glass-like shape */
-.shape-glass {
-    left: 22%;                /* Position from left */
-    top: 17%;                 /* Position from top */
-    width: 86%;               /* Shape width */
-    height: 115%;             /* Can extend beyond the artwork's height */
-    border-top: 1px solid #ffffff; /* White top edge */
-    border-left: 1px solid #ffffff; /* White left edge */
-    background: linear-gradient(
-        130deg,
-        rgba(104, 122, 157, 0.43),
-        rgba(239, 245, 255, 0.72) 40%,
-        rgba(168, 184, 219, 0.45)
-    );                       /* Semi-transparent gradient */
-    clip-path: polygon(
-        0 17%, 100% 0, 100% 100%,
-        25% 100%, 25% 42%, 0 53%
-    );                       /* Cuts the element into an angled shape */
-}
-
-/* Lavender translucent layer */
-.shape-lavender {
-    left: 29%;
-    top: 29%;
-    width: 87%;
-    height: 105%;
-    background: linear-gradient(
-        125deg,
-        rgba(109, 132, 242, 0.58),
-        rgba(244, 247, 255, 0.8) 46%,
-        rgba(103, 124, 193, 0.7)
-    );
-    border-top: 1px solid #fff;
-    clip-path: polygon(
-        0 18%, 100% 0, 100% 100%,
-        23% 100%, 23% 44%, 0 55%
-    );
-}
-
-/* White translucent layer */
-.shape-white {
-    left: 37%;
-    top: 39%;
-    width: 86%;
-    height: 100%;
-    background: linear-gradient(
-        130deg,
-        rgba(255, 255, 255, 0.82),
-        rgba(224, 233, 249, 0.92) 48%,
-        rgba(154, 174, 213, 0.7)
-    );
-    border-top: 1px solid white;
-    clip-path: polygon(
-        0 18%, 100% 0, 100% 100%,
-        21% 100%, 21% 45%, 0 56%
-    );
-}
-
-/* Dark shape at the right edge */
-.shape-dark {
-    right: -22%;              /* Pushes part of the shape beyond the right edge */
-    top: 40%;
-    width: 60%;
-    height: 72%;
-    background: linear-gradient(
-        145deg,
-        #263249,
-        #0b1230 60%,
-        #293c7a
-    );
-    border-top: 1px solid #aebfff;
-    clip-path: polygon(
-        0 26%, 100% 0, 100% 100%,
-        20% 100%, 20% 49%, 0 61%
-    );
-}
-
-/* Dark foreground shape */
-.shape-front {
-    right: -10%;
-    top: 59%;
-    width: 56%;
-    height: 60%;
-    background: linear-gradient(
-        140deg,
-        rgba(14, 25, 67, 0.96),
-        #101831 65%,
-        #4057bb
-    );
-    border-top: 1px solid #c7d5ff;
-    clip-path: polygon(
-        0 22%, 100% 0, 100% 100%,
-        26% 100%, 26% 50%, 0 65%
-    );
-}
-
-/* ==================== RESPONSIVE LAYOUT ==================== */
-
-/* Large screens */
-@media (min-width: 1500px) {
-    .login-page {
-        max-width: 1600px;    /* Prevents the page from growing beyond 1600px */
-        margin: 0 auto;       /* Centers the page horizontally */
-    }
-
-    .login-content {
-        width: min(70%, 470px); /* Allows a slightly wider login form */
-    }
-}
-
-/* Tablets and medium-sized screens */
-@media (max-width: 900px) {
-    .login-content {
-        width: 82%;            /* Gives content more room within its panel */
-    }
-
-    .brand {
-        width: 82%;            /* Adjusts brand width */
-    }
-
-    .login-content h1 {
-        white-space: normal;   /* Allows the heading to wrap onto multiple lines */
-    }
-
-    .dashboard {
-        grid-template-columns: 1fr; /* Stacks dashboard cards into one column */
-        left: 5%;
-        right: 5%;
-    }
-
-    .revenue-card {
-        padding: 13px;         /* Reduces card inner spacing */
-    }
-
-    .chart-layout {
-        justify-content: flex-start; /* Aligns chart and legend to the left */
-    }
-
-    .pie-chart {
-        width: 85px;           /* Reduces pie chart size */
-    }
-
-    .chart-legend {
-        gap: 5px;               /* Reduces space between legend entries */
-    }
-
-    .notifications {
-        display: none;         /* Hides notifications at this screen size */
-    }
-}
-
-/* Mobile screens */
-@media (max-width: 600px) {
-    .login-page {
-        grid-template-columns: 1fr; /* Changes layout to a single column */
-    }
-
-    .login-panel {
-        min-height: 100vh;     /* Keeps the login panel at least one screen tall */
-    }
-
-    .brand {
-        top: 35px;             /* Positions brand 35px from the top */
-        width: 82%;
-    }
-
-    .login-content {
-        width: 82%;
-        padding-top: 50px;     /* Adds space above the login content */
-    }
-
-    .login-content h1 {
-        font-size: 29px;       /* Sets mobile heading size */
-    }
-
-    .art-panel {
-        display: none;         /* Hides the right artwork on mobile */
-    }
-    /* Signal AI UI improvements */
-}
-=======
 * {
     box-sizing: border-box;
     padding: 0;
     margin: 0;
 }
-    body {
-        font-family: 'Arial', sans-serif;
-        background-color:AliceBlue;
-        color:darkslategray;
-    }
 
+body {
+    font-family: Arial, sans-serif;
+    background-color: AliceBlue;
+    color: darkslategray;
+}
+
+.container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    color: midnightblue;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    font-size: 14px;
+    color: dimgray;
+}
+
+.search-section {
+    margin-bottom: 25px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.search-section label {
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.search-section input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid lightsteelblue;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-section input:focus {
+    border-color: dodgerblue;
+}
+
+.user-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.user-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid lightsteelblue;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px lightgray;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: indigo;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 13px;
+    min-width: 38px;
+    background-color: thistle;
+}
+
+.user-details {
+    min-width: 0;
+}
+
+.user-details h2 {
+    font-size: 15px;
+    color: midnightblue;
+    margin-bottom: 12px;
+}
+
+.user-details p {
+    font-size: 12px;
+    color: dimgray;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.message {
+    font-size: 12px;
+    padding: 25px;
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+.users-section {
+    width: 100%;
+}
+
+@media (min-width: 600px) {
+    .user-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 900px) {
     .container {
-        max-width: 100%;
-        margin: 0 auto;
-        padding: 20px;
-        
+        display: grid;
+        grid-template-columns: 1fr 350px;
+        column-gap: 25px;
     }
 
     .page-header {
-        text-align: center;
-        margin-bottom: 20px;
-    }
-
-    .page-header h1 {
-        font-size: 28px;
-        color: midnightblue;
-        margin-bottom: 8px;
-    }
-
-    .page-header p {
-        font-size: 14px;
-        color: dimgray;
+        margin-bottom: 25px;
     }
 
     .search-section {
         margin-bottom: 25px;
-        width: 100%;
-        max-width: 400px;
+        align-self: center;
     }
 
-    .search-section label {
-        display: block;
-        font-size: 16px;
-        font-weight: bold;
-        margin-bottom: 10px;
-    }
-
-    .search-section input {
-       width: 100%;
-       padding: 14px;
-       border: 1px solid lightsteelblue;
-       border-radius: 6px;
-       font-size: 16px;
-       outline: none;
-    }
-
-    .search-section input:focus {
-        border-color: dodgerblue;
-        
+    .users-section {
+        grid-column: 1 / -1;
     }
 
     .user-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 20px;
+        grid-template-columns: repeat(3, 1fr);
     }
-
-    .user-card {
-       display: flex;
-       align-items:flex-start;
-       gap: 12px;
-       padding: 16px;
-       border: 1px solid lightsteelblue;
-       background-color: white;
-       border-radius: 8px;
-       box-shadow: 0 2px 5px lightgray;
-    }
-
-    .avatar {
-        width:  38px;
-        height: 38px;
-        border-radius: 50%;
-        color:indigo;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: bold;
-        font-size: 13px;
-        min-width: 38px;
-        background-color: thistle;
-    }
-
-    .user-details {
-       min-width: 0;
-    }
-
-
-    .user-details h2 {
-       font-size: 15px;
-       color: midnightblue;
-       margin-bottom: 12px;
-    }
-
-
-    .user-details p {
-      font-size: 12px;
-      color: dimgray;
-      margin-bottom: 7px;
-      overflow-wrap: anywhere;
-    }
-
-    .message {
-        font-size: 12px;
-        padding:25px;
-        grid-column: 1 / -1;
-        text-align: center;
-    }
-
-    @media (min-width: 600px) {
-        .user-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
-
-    @media (min-width: 900px) {
-        .container {
-            display: grid;
-            grid-template-columns: 1fr 350px;
-            column-gap: 25px;
-        }
-        .page-header {
-            margin-bottom: 25px;
-        }
-        .search-section {
-            margin-bottom: 25px;
-            align-self: center;
-        }
-        .user-section {
-            grid-column: 1 / -1;
-        }
-        .user-grid {
-            grid-template-columns: repeat(3, 1fr);
-        }
-    }
-
-    
-        
-    
->>>>>>> b69f2e2 (today tasks)
+}

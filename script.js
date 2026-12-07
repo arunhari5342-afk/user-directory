@@ -1,5 +1,18 @@
 const userList = document.getElementById("user-list");
 const searchInput = document.getElementById("search-input");
+const usersSection = document.querySelector(".users-section");
+const searchSection = document.querySelector(".search-section");
+
+const userDetails = document.getElementById("user-details");
+const backButton = document.getElementById("back-button");
+
+const detailName = document.getElementById("detail-name");
+const detailEmail = document.getElementById("detail-email");
+const detailPhone = document.getElementById("detail-phone");
+
+const detailAddress = document.getElementById("detail-address");
+const detailCompany = document.getElementById("detail-company");
+
 let allUsers = [];
 
 async function fetchUsers() {
@@ -62,10 +75,33 @@ function displayUsers(users) {
 
         card.appendChild(avatar);
         card.appendChild(details);
+        card.addEventListener("click", function() {
+           showUserDetails(user);
+});
 
         userList.appendChild(card);
     });
 }
+
+function showUserDetails(user) {
+    detailName.textContent = user.name;
+    detailEmail.textContent = "Email: " + user.email;
+    detailPhone.textContent = "Phone: " + user.phone;
+    detailAddress.textContent = "City: " + user.address.city;
+    detailCompany.textContent = "Company: " + user.company.name;
+
+   
+
+    usersSection.hidden = true;
+    searchSection.hidden = true;
+    userDetails.hidden = false;
+}
+
+backButton.addEventListener("click", function() {
+    userDetails.hidden = true;
+    usersSection.hidden = false;
+    searchSection.hidden = false;
+});
 
     searchInput.addEventListener("input", function() {
     const searchValue = searchInput.value.trim().toLowerCase();
